@@ -82,7 +82,7 @@ const adminLogin=async(e:FormEvent)=>{e.preventDefault();setAdminBusy(true);setA
 const adminLogout=async()=>{await fetch("/api/admin/logout",{method:"POST",credentials:"same-origin"});setAdminAuth("no");setAdminUser("");setAdminPass("");};
 useEffect(()=>{localStorage.setItem("dq-books",JSON.stringify(books))},[books]);useEffect(()=>{localStorage.setItem("dq-banners",JSON.stringify(banners))},[banners]);useEffect(()=>{localStorage.setItem("dq-config",JSON.stringify(config));document.documentElement.style.setProperty("--blue",config.primary);document.documentElement.style.setProperty("--orange",config.accent);document.documentElement.style.setProperty("--cream",config.background);document.body.style.background=config.background},[config]);
 const liveBooks=books.filter(b=>b.published),categories=["Todos",...Array.from(new Set(liveBooks.map(b=>b.category)))];
-const shown=useMemo(()=>liveBooks.filter(b=>(category==="Todos"||b.category===category)&&(b.title+" "+b.category).toLowerCase().includes(query.toLowerCase())),[books,category,query]);
+const shown=useMemo(()=>liveBooks.filter(b=>(category==="Todos"||b.category===category)&&(b.title+" "+b.category).toLowerCase().includes(query.toLowerCase())).sort((a,b)=>a.title.localeCompare(b.title,"pt-BR",{sensitivity:"base"})),[books,category,query]);
 const banner=banners.find(b=>b.enabled);
 const go=(p:string)=>{setPage(p);setMenu(false);window.scrollTo(0,0)};
 const open=(b:Book)=>{setSelected(b);go("detail")};
