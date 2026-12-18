@@ -1,2 +1,13 @@
-import {makeSession,cookie,configured} from "./_auth";
-export default async function handler(req:any,res:any){res.setHeader("Cache-Control","no-store");if(req.method!=="POST"){res.setHeader("Allow","POST");return res.status(405).json({error:"Método não permitido."})}if(!configured())return res.status(503).json({error:"Configure ADMIN_USERNAME, ADMIN_PASSWORD e ADMIN_SESSION_SECRET nas variáveis da Vercel."});try{const {username,password}=req.body||{};const env=(globalThis as any).process?.env||{};if(typeof username!=="string"||typeof password!=="string"||username!==env.ADMIN_USERNAME||password!==env.ADMIN_PASSWORD)return res.status(401).json({error:"Usuário ou senha incorretos."});const token=await makeSession();res.setHeader("Set-Cookie",cookie(token,8*60*60));return res.status(200).json({ok:true})}catch{return res.status(500).json({error:"Erro ao iniciar sessão."})}}
+import {createHmac,timingSafeEqual} from "node:crypto";
+export default function handler(req:any,res:any){
+ res.setHeader("Cache-Control","no-store");
+ if(req.method!=="POST"){res.setHeader("Allow","POST");return res.status(405).json({error:"Método não permitido."});}
+ const env=process.env;
+ if(!env.ADMIN_USERNAME||!env.ADMIN_PASSWORD||!env.ADMIN_SESSION_SECRET)return res.status(503).json({error:"Configure as três variáveis de administrador na Vercel."});
+ const body=typeof req.body==="string"?JSON.parse(req.body||"{}"):(req.body||{});
+ if(body.username!==env.ADMIN_USERNAME||body.password!==env.ADMIN_PASSWORD)return res.status(401).json({error:"Usuário ou senha incorretos."});
+ const payload=Buffer.from(JSON.stringify({exp:Date.now()+8*60*60*1000})).toString("base64url");
+ const sig=createHmac("sha256",env.ADMIN_SESSION_SECRET).update(payload).digest("base64url");
+ res.setHeader("Set-Cookie","dq_admin="+payload+"."+sig+"; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=28800");
+ return res.status(200).json({ok:true});
+}
