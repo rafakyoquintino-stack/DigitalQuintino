@@ -116,3 +116,33 @@
 .featured-store-copy p{max-width:540px;color:#66718a;line-height:1.75}
 .featured-book-name{font:700 14px 'Space Grotesk';color:var(--blue);margin:22px 0}
 @media(max-width:640px){.featured-store{width:calc(100% - 32px);margin:16px auto 4px;padding:25px 20px 30px;grid-template-columns:1fr;gap:18px;border-radius:18px}.featured-store-art{min-height:265px}.featured-book-cover{width:178px;padding:17px;box-shadow:11px 13px 0 var(--orange),0 18px 35px #17203830}.featured-book-cover strong{font-size:25px}.featured-stamp{right:calc(50% - 125px);bottom:8px;width:72px;height:72px;font-size:11px}.featured-store-copy h2{font-size:34px;margin:12px 0}.featured-store-copy p{font-size:13px}.featured-book-name{margin:16px 0}}
+
+/* About page — professional brand presentation */
+.about-page{color:var(--blue);overflow:hidden}
+.about-hero{max-width:1200px;margin:0 auto;padding:clamp(54px,8vw,100px) 6%;min-height:480px;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:40px}
+.about-hero-copy{max-width:620px}
+.about-kicker{display:inline-block;color:var(--orange);font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+.about-hero h1{font:700 clamp(38px,5.5vw,68px)/1.02 'Space Grotesk';letter-spacing:-.065em;margin:20px 0;color:var(--blue);max-width:680px}
+.about-lead{font-size:clamp(16px,1.7vw,19px);line-height:1.8;color:#66718a;max-width:570px;margin:0 0 28px}
+.about-visual{min-height:350px;position:relative;display:grid;place-items:center;isolation:isolate}
+.about-visual:before{content:"";position:absolute;width:min(78%,330px);aspect-ratio:1;border-radius:50%;background:linear-gradient(145deg,#ffe4c8,#f5c99e);z-index:-2}
+.about-orbit{position:absolute;border:1px solid #f973164d;border-radius:50%;width:90%;aspect-ratio:1;z-index:-1}
+.orbit-one{transform:rotate(-18deg) scaleY(.55)}.orbit-two{transform:rotate(38deg) scaleY(.55)}
+.about-book-stack{width:205px;height:270px;border-radius:8px 16px 16px 8px;background:linear-gradient(145deg,#263f83,#101e49);box-shadow:15px 18px 0 #f97316,0 30px 60px #17203835;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:24px 18px;text-align:center;transform:rotate(-6deg);border-left:8px solid #101a3c}
+.about-book-stack span{align-self:flex-start;font:700 20px 'Space Grotesk';color:#ffcfaa}.about-book-stack svg{color:#ffcfaa}
+.about-book-stack small{font-size:10px;font-weight:800;letter-spacing:.15em;line-height:1.6}
+.about-floating-note{position:absolute;right:2%;bottom:35px;background:#d9eb7b;padding:15px 18px;border-radius:12px;box-shadow:0 12px 30px #17203818;font:700 11px/1.5 'Space Grotesk';letter-spacing:.08em;transform:rotate(5deg)}
+.about-floating-note b{font-size:15px}
+.about-purpose{background:#fff;padding:clamp(55px,8vw,90px) max(6%,calc((100% - 1080px)/2));text-align:center}
+.about-purpose h2{max-width:720px;margin:16px auto;font:700 clamp(30px,4vw,46px)/1.08 'Space Grotesk';letter-spacing:-.05em}
+.about-purpose>p{max-width:760px;margin:0 auto;color:#66718a;line-height:1.8;font-size:15px}
+.about-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:42px;text-align:left}
+.about-values article{background:#f8f3ec;border:1px solid #eee4d8;border-radius:18px;padding:25px 22px}
+.about-values article>svg{width:27px;height:27px;color:var(--orange);margin-bottom:18px}
+.about-values h3{font:700 17px 'Space Grotesk';margin:0 0 9px}
+.about-values p{font-size:13px;line-height:1.7;color:#66718a;margin:0}
+.about-manifesto{padding:clamp(55px,8vw,90px) 24px;text-align:center;background:linear-gradient(135deg,#162a63,#243f83);color:#fff}
+.about-manifesto .about-kicker{color:#ffcfaa}
+.about-manifesto blockquote{max-width:760px;margin:18px auto;font:700 clamp(30px,4.5vw,48px)/1.1 'Space Grotesk';letter-spacing:-.045em;border:0;padding:0}
+.about-manifesto>p{color:#d8dfef;margin:18px 0 26px}.about-manifesto .cta{display:inline-flex}
+@media(max-width:700px){.about-hero{grid-template-columns:1fr;padding:48px 22px 35px;gap:18px}.about-hero h1{font-size:42px}.about-visual{min-height:290px}.about-book-stack{width:170px;height:225px;padding:18px}.about-floating-note{right:4%;bottom:18px}.about-purpose{padding:52px 20px}.about-values{grid-template-columns:1fr;gap:12px;margin-top:28px}.about-values article{padding:21px}.about-manifesto{padding:55px 22px}}
