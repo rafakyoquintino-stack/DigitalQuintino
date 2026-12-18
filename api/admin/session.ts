@@ -1,0 +1,2 @@
+import {validSession,configured} from "./_auth";
+export default async function handler(req:any,res:any){res.setHeader("Cache-Control","no-store");if(req.method!=="GET"){res.setHeader("Allow","GET");return res.status(405).json({authenticated:false})}if(!configured())return res.status(503).json({authenticated:false,configured:false});return res.status(200).json({authenticated:await validSession(req)})}
