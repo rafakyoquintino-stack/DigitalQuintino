@@ -146,3 +146,9 @@
 .about-manifesto blockquote{max-width:760px;margin:18px auto;font:700 clamp(30px,4.5vw,48px)/1.1 'Space Grotesk';letter-spacing:-.045em;border:0;padding:0}
 .about-manifesto>p{color:#d8dfef;margin:18px 0 26px}.about-manifesto .cta{display:inline-flex}
 @media(max-width:700px){.about-hero{grid-template-columns:1fr;padding:48px 22px 35px;gap:18px}.about-hero h1{font-size:42px}.about-visual{min-height:290px}.about-book-stack{width:170px;height:225px;padding:18px}.about-floating-note{right:4%;bottom:18px}.about-purpose{padding:52px 20px}.about-values{grid-template-columns:1fr;gap:12px;margin-top:28px}.about-values article{padding:21px}.about-manifesto{padding:55px 22px}}
+
+
+/* Custom image for About page hero */
+.about-visual.has-about-image{min-height:350px;overflow:hidden;border-radius:22px;background:#f3eadf}
+.about-custom-image{display:block;width:100%;height:100%;max-height:440px;object-fit:contain;border-radius:22px}
+@media(max-width:700px){.about-visual.has-about-image{min-height:220px}.about-custom-image{max-height:320px}}
