@@ -97,3 +97,22 @@
 .contact-buttons .contact-link{width:52px;height:52px;min-height:52px;padding:0;border-radius:16px;flex:0 0 52px}
 .contact-buttons .contact-link svg{width:22px;height:22px;flex:none}
 @media(max-width:640px){.contact-buttons{display:flex;flex-wrap:wrap;gap:12px}.contact-buttons .contact-link{width:50px;height:50px;min-height:50px;flex-basis:50px;padding:0}}
+
+/* Featured store: editorial e-book-cover presentation */
+.featured-store{max-width:1180px;width:calc(100% - 44px);margin:28px auto 10px;padding:38px 7%;border-radius:24px;background:linear-gradient(135deg,#fffaf3 0%,#f0e5d7 100%);display:grid;grid-template-columns:minmax(230px,.8fr) minmax(0,1.2fr);align-items:center;gap:clamp(28px,6vw,76px);overflow:hidden;position:relative}
+.featured-store:before{content:"";position:absolute;width:360px;height:360px;border-radius:50%;background:#ffcfaa66;left:4%;top:50%;transform:translateY(-50%);pointer-events:none}
+.featured-store-art{position:relative;display:grid;place-items:center;min-height:320px;z-index:1}
+.featured-book-cover{width:min(100%,235px);aspect-ratio:3/4;padding:22px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;box-shadow:16px 18px 0 var(--orange),0 24px 55px #17203835;transform:rotate(-4deg);position:relative;overflow:hidden;border:1px solid #ffffff50}
+.featured-book-cover:after{content:"";position:absolute;inset:0;background:linear-gradient(145deg,#ffffff22,transparent 42%,#00000025);pointer-events:none}
+.featured-book-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.featured-book-cover small,.featured-book-cover i,.featured-book-cover strong,.featured-book-cover b{position:relative;z-index:1}
+.featured-book-cover small,.featured-book-cover i{font-size:9px;font-weight:800;letter-spacing:.13em;line-height:1.5}
+.featured-book-cover strong{font:700 clamp(25px,3vw,34px)/1.02 'Space Grotesk';letter-spacing:-.05em;overflow-wrap:anywhere}
+.featured-book-cover b{font:700 32px 'Space Grotesk';text-align:right;color:#ffcfaa}
+.featured-stamp{position:absolute;right:2%;bottom:22px;width:88px;height:88px;border-radius:50%;display:grid;place-content:center;text-align:center;background:#d9eb7b;color:var(--blue);font:800 13px/1.1 'Space Grotesk';transform:rotate(9deg);box-shadow:4px 5px 0 var(--blue);z-index:2}
+.featured-store-copy{position:relative;z-index:1}
+.featured-store-copy>label{font-size:10px;font-weight:800;letter-spacing:.16em;color:var(--orange)}
+.featured-store-copy h2{font:700 clamp(30px,4.2vw,52px)/1.02 'Space Grotesk';letter-spacing:-.06em;color:var(--blue);margin:16px 0}
+.featured-store-copy p{max-width:540px;color:#66718a;line-height:1.75}
+.featured-book-name{font:700 14px 'Space Grotesk';color:var(--blue);margin:22px 0}
+@media(max-width:640px){.featured-store{width:calc(100% - 32px);margin:16px auto 4px;padding:25px 20px 30px;grid-template-columns:1fr;gap:18px;border-radius:18px}.featured-store-art{min-height:265px}.featured-book-cover{width:178px;padding:17px;box-shadow:11px 13px 0 var(--orange),0 18px 35px #17203830}.featured-book-cover strong{font-size:25px}.featured-stamp{right:calc(50% - 125px);bottom:8px;width:72px;height:72px;font-size:11px}.featured-store-copy h2{font-size:34px;margin:12px 0}.featured-store-copy p{font-size:13px}.featured-book-name{margin:16px 0}}
