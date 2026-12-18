@@ -75,6 +75,7 @@ async function imageFileToDataUrl(file:File):Promise<string>{
  return data;
 }
 export default function App(){
+ const[shelfDirection,setShelfDirection]=useState<"left"|"right">("left");
 const[page,setPage]=useState("home"),[query,setQuery]=useState(""),[category,setCategory]=useState("Todos"),[lang,setLang]=useState("PT"),[menu,setMenu]=useState(false),[selected,setSelected]=useState<Book|null>(null);
 const[books,setBooks]=useState<Book[]>(()=>{const saved=read("books",seed);const normalized=saved.map(b=>({...b,cover:b.cover||seed.find(s=>s.id===b.id)?.cover||""}));const known=new Set(normalized.map(b=>b.id));return [...normalized,...seed.filter(b=>!known.has(b.id))]}),[banners,setBanners]=useState<Banner[]>(()=>read("banners",defaultBanners)),[config,setConfig]=useState<Config>(()=>read("config",defaultConfig));const[site,setSite]=useState<SiteContent>(()=>({...defaultSite,...read<Partial<SiteContent>>("site",{})}));
 const[tab,setTab]=useState("products"),[bookEdit,setBookEdit]=useState<Book|null>(null),[bannerEdit,setBannerEdit]=useState<Banner|null>(null);
