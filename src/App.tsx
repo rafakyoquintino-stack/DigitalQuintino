@@ -1,5 +1,5 @@
 import {useEffect,useMemo,useState,type FormEvent} from "react";
-import {ArrowRight,BookOpen,Search,Globe,ShieldCheck,Sparkles,Menu,X,ShoppingBag,Palette,Image as ImageIcon,Settings,Plus,Pencil,Trash2,Eye,EyeOff,Save,ExternalLink} from "lucide-react";
+import {ArrowRight,BookOpen,Search,Globe,ShieldCheck,Sparkles,Menu,X,ShoppingBag,Palette,Image as ImageIcon,Settings,Plus,Pencil,Trash2,Eye,EyeOff,Save,ExternalLink,MessageCircle,Instagram,Mail,Facebook} from "lucide-react";
 type Book={id:number,title:string,category:string,description:string,color:string,tag:string,price:string,checkout:string,cover:string,featured:boolean,published:boolean};
 type Banner={id:number,title:string,description:string,image:string,button:string,link:string,enabled:boolean};
 type Config={storeName:string,primary:string,accent:string,background:string,columns:number};
