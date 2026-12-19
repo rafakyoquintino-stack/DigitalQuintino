@@ -10,9 +10,11 @@ export default async function handler(req:any,res:any){
   if(blobs.blobs.length){
    try{
     const item=await get(blobs.blobs[0].pathname,{access:"private"});
-    result.blobRead={ok:!!item,hasStream:!!item?.stream,statusCode:item?.statusCode};
-   }catch(e:any){result.blobRead={ok:false,error:e?.name||"Error",message:String(e?.message||"").slice(0,160)};}
-  }else result.blobRead={skipped:true,reason:"No purchase records found"};
+    const chunks:Uint8Array[]=[];for await(const c of item.stream)chunks.push(c);
+    const record=JSON.parse(Buffer.concat(chunks).toString("utf8"));
+    result.record={ok:true,keys:Object.keys(record),hasCustomerEmail:typeof record.customerEmail==="string",productId:typeof record.productId==="string"?record.productId:null,state:record.state??null,hasOrderId:!!record.orderId,hasReceivedAt:!!record.receivedAt};
+   }catch(e:any){result.record={ok:false,error:e?.name||"Error",message:String(e?.message||"").slice(0,160)};}
+  }else result.record={skipped:true};
  }catch(e:any){result.blobList={ok:false,error:e?.name||"Error",message:String(e?.message||"").slice(0,160)};}
  return res.status(200).json(result);
 }
