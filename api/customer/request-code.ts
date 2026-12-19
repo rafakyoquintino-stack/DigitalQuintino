@@ -1,4 +1,4 @@
-import { normalizeEmail, validEmail, purchasesFor, putJson, challengePath, newOtp, otpHash } from "../_lib/customer";
+import { normalizeEmail, validEmail, purchasesFor, putJson, challengePath, newOtp, otpHash } from "../../lib/customer";
 export default async function handler(req:any,res:any){
  res.setHeader("Cache-Control","no-store");
  if(req.method!=="POST")return res.status(405).json({error:"Método não permitido."});
