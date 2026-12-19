@@ -1,5 +1,5 @@
 import { timingSafeEqual } from "node:crypto";
-import { normalizeEmail,validEmail,getJson,putJson,challengePath,otpHash,setCustomerCookie,purchasesFor } from "../_lib/customer";
+import { normalizeEmail,validEmail,getJson,putJson,challengePath,otpHash,setCustomerCookie,purchasesFor } from "../../lib/customer";
 export default async function handler(req:any,res:any){
  res.setHeader("Cache-Control","no-store");
  if(req.method!=="POST")return res.status(405).json({error:"Método não permitido."});
