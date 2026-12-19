@@ -1,4 +1,4 @@
-import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
+import { createHmac, randomInt, timingSafeEqual } from "node:crypto";
 import { get, list, put } from "@vercel/blob";
 
 export type Purchase = { orderId:string; productId:string; state:string; receivedAt:string };
@@ -46,5 +46,5 @@ export function customerFromRequest(req:any):string|null{
  }catch{return null;}
 }
 export function challengePath(email:string){return "customer-auth/"+emailKey(email)+".json";}
-export function newOtp(){return randomBytes(4).readUInt32BE(0).toString().padStart(10,"0").slice(0,6);}
+export function newOtp(){return randomInt(0,1000000).toString().padStart(6,"0");}
 export function otpHash(email:string,code:string){return createHmac("sha256",secret()).update(email+":"+code).digest("hex");}
