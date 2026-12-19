@@ -19,7 +19,7 @@ function normalizeEvent(value: unknown, status: unknown): "approved" | "refunded
   const event = String(value || "").toLowerCase();
   const orderStatus = String(status || "").toLowerCase();
   if (event.includes("chargeback") || orderStatus.includes("chargeback")) return "chargeback";
-  if (event.includes("refund") || event.includes("reembolso") || orderStatus.includes("refunded") || orderStatus.includes("refund")) return "refunded";
+  if (event.includes("refund") || event.includes("reembolso") || event.includes("reembols") || orderStatus.includes("refunded") || orderStatus.includes("refund")) return "refunded";
   if (event.includes("approved") || event.includes("aprovada") || orderStatus === "paid") return "approved";
   return "other";
 }
